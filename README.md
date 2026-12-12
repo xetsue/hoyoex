@@ -1,3 +1,5 @@
+<img width="3037" height="1523" alt="315647" src="https://github.com/user-attachments/assets/f5a79dd2-25d3-4083-a66d-5b4ec835c015" />
+
 # Hoyoex
 Local Genshin Wish logcat URL extractor. Using logcat viewer app such as [LogFox](https://github.com/F0x1d/LogFox) and assisted by [Shizuku](https://github.com/rikkaapps/shizuku).
 
