@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoYo Extractor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --radius-win: 0px;
+      --radius-ctrl: 0px;
+      --bg-desktop: #008080;
+      --win-face: #c0c0c0;
+      --win-face-alt: #c0c0c0;
+      --bevel-light: #ffffff;
+      --bevel-mid-light: #dfdfdf;
+      --bevel-shadow: #808080;
+      --bevel-dark: #000000;
+      --title-grad: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+      --title-text: #ffffff;
+      --btn-bg: #c0c0c0;
+      --btn-text: #000000;
+      --btn-primary-ring: #000000;
+      --group-title: #000000;
+      --input-bg: #ffffff;
+      --input-fg: #000000;
+      --status-bg: #c0c0c0;
+      --card-bg: #d4d0c8;
+      --banner-bg: #ffffe1;
+      --text-main: #000000;
+      --text-muted: #404040;
+      --highlight-bg: #000080;
+      --highlight-fg: #ffffff;
+      --dropdown-bg: #c0c0c0;
+      --dropdown-fg: #000000;
+      --taskbar-bg: #c0c0c0;
+      --start-bg: #c0c0c0;
+      --start-fg: #000000;
+      --balloon-bg: #ffffe1;
+      --balloon-fg: #000000;
+      --balloon-border: #000000;
+      --win-backdrop: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-color-mode="light"]) {
+        --bg-desktop: #003838;
+        --win-face: #262626;
+        --win-face-alt: #262626;
+        --bevel-light: #595959;
+        --bevel-mid-light: #3d3d3d;
+        --bevel-shadow: #141414;
+        --bevel-dark: #000000;
+        --title-grad: linear-gradient(90deg, #000066 0%, #005a9e 100%);
+        --title-text: #ffffff;
+        --btn-bg: #2e2e2e;
+        --btn-text: #f0f0f0;
+        --btn-primary-ring: #80c0ff;
+        --group-title: #e6e6e6;
+        --input-bg: #111111;
+        --input-fg: #55ff55;
+        --status-bg: #262626;
+        --card-bg: #1f1f1f;
+        --banner-bg: #1c242b;
+        --text-main: #f0f0f0;
+        --text-muted: #a6a6a6;
+        --highlight-bg: #005a9e;
+        --highlight-fg: #ffffff;
+        --dropdown-bg: #262626;
+        --dropdown-fg: #f0f0f0;
+        --taskbar-bg: #262626;
+        --start-bg: #2e2e2e;
+        --start-fg: #f0f0f0;
+        --balloon-bg: #1c242b;
+        --balloon-fg: #f0f0f0;
+        --balloon-border: #80c0ff;
+      }
+    }
+
+    :root[data-color-mode="dark"] {
+      --bg-desktop: #003838;
+      --win-face: #262626;
+      --win-face-alt: #262626;
+      --bevel-light: #595959;
+      --bevel-mid-light: #3d3d3d;
+      --bevel-shadow: #141414;
+      --bevel-dark: #000000;
+      --title-grad: linear-gradient(90deg, #000066 0%, #005a9e 100%);
+      --title-text: #ffffff;
+      --btn-bg: #2e2e2e;
+      --btn-text: #f0f0f0;
+      --btn-primary-ring: #80c0ff;
+      --group-title: #e6e6e6;
+      --input-bg: #111111;
+      --input-fg: #55ff55;
+      --status-bg: #262626;
+      --card-bg: #1f1f1f;
+      --banner-bg: #1c242b;
+      --text-main: #f0f0f0;
+      --text-muted: #a6a6a6;
+      --highlight-bg: #005a9e;
+      --highlight-fg: #ffffff;
+      --dropdown-bg: #262626;
+      --dropdown-fg: #f0f0f0;
+      --taskbar-bg: #262626;
+      --start-bg: #2e2e2e;
+      --start-fg: #f0f0f0;
+      --balloon-bg: #1c242b;
+      --balloon-fg: #f0f0f0;
+      --balloon-border: #80c0ff;
+    }
+
+    body.win-31 {
+      --radius-win: 0px;
+      --radius-ctrl: 0px;
+      --bg-desktop: #c0c0c0;
+      --win-face: #c0c0c0;
+      --win-face-alt: #ffffff;
+      --bevel-light: #ffffff;
+      --bevel-mid-light: #c0c0c0;
+      --bevel-shadow: #808080;
+      --bevel-dark: #000000;
+      --title-grad: #0000a8;
+      --title-text: #ffffff;
+      --btn-bg: #c0c0c0;
+      --btn-text: #000000;
+      --btn-primary-ring: #000000;
+      --group-title: #0000a8;
+      --input-bg: #ffffff;
+      --input-fg: #000000;
+      --status-bg: #c0c0c0;
+      --card-bg: #efefef;
+      --banner-bg: #ffffcc;
+      --text-main: #000000;
+      --text-muted: #333333;
+      --highlight-bg: #0000a8;
+      --highlight-fg: #ffffff;
+      --dropdown-bg: #ffffff;
+      --dropdown-fg: #000000;
+      --taskbar-bg: #c0c0c0;
+      --start-bg: #c0c0c0;
+      --start-fg: #000000;
+      --balloon-bg: #ffffcc;
+      --balloon-fg: #000000;
+      --balloon-border: #000000;
+    }
+
+    body.win-31.is-dark {
+      --bg-desktop: #1a1a1a;
+      --win-face: #2a2a2a;
+      --win-face-alt: #181818;
+      --bevel-light: #666666;
+      --bevel-mid-light: #3a3a3a;
+      --bevel-shadow: #111111;
+      --bevel-dark: #000000;
+      --title-grad: #000080;
+      --btn-bg: #333333;
+      --btn-text: #ffffff;
+      --btn-primary-ring: #66a3ff;
+      --group-title: #66a3ff;
+      --input-bg: #0d0d0d;
+      --input-fg: #66ff66;
+      --status-bg: #2a2a2a;
+      --card-bg: #222222;
+      --banner-bg: #1e2430;
+      --text-main: #f2f2f2;
+      --text-muted: #b0b0b0;
+      --dropdown-bg: #222222;
+      --dropdown-fg: #f2f2f2;
+      --taskbar-bg: #2a2a2a;
+      --start-bg: #333333;
+      --start-fg: #ffffff;
+    }
+
+    body.win-2000 {
+      --radius-win: 0px;
+      --radius-ctrl: 0px;
+      --bg-desktop: #3a6ea5;
+      --win-face: #d4d0c8;
+      --win-face-alt: #d4d0c8;
+      --bevel-light: #ffffff;
+      --bevel-mid-light: #ece9d8;
+      --bevel-shadow: #808080;
+      --bevel-dark: #404040;
+      --title-grad: linear-gradient(90deg, #0a246a 0%, #a6caf0 100%);
+      --title-text: #ffffff;
+      --btn-bg: #d4d0c8;
+      --btn-text: #000000;
+      --btn-primary-ring: #0a246a;
+      --group-title: #0a246a;
+      --input-bg: #ffffff;
+      --input-fg: #000000;
+      --status-bg: #d4d0c8;
+      --card-bg: #e4e0d8;
+      --banner-bg: #ffffe1;
+      --text-main: #000000;
+      --text-muted: #404040;
+      --highlight-bg: #0a246a;
+      --highlight-fg: #ffffff;
+      --dropdown-bg: #d4d0c8;
+      --dropdown-fg: #000000;
+      --taskbar-bg: #d4d0c8;
+      --start-bg: #d4d0c8;
+      --start-fg: #000000;
+    }
+
+    body.win-2000.is-dark {
+      --bg-desktop: #1b314a;
+      --win-face: #2b2d30;
+      --win-face-alt: #2b2d30;
+      --bevel-light: #5c6066;
+      --bevel-mid-light: #3f4247;
+      --bevel-shadow: #18191b;
+      --bevel-dark: #090a0b;
+      --title-grad: linear-gradient(90deg, #0a246a 0%, #3a6ea5 100%);
+      --btn-bg: #35383c;
+      --btn-text: #f0f0f0;
+      --btn-primary-ring: #7fb3e6;
+      --group-title: #8ab4f8;
+      --input-bg: #141517;
+      --input-fg: #66ff99;
+      --status-bg: #2b2d30;
+      --card-bg: #232528;
+      --banner-bg: #1f2937;
+      --text-main: #f0f0f0;
+      --text-muted: #a6abb3;
+      --highlight-bg: #3a6ea5;
+      --dropdown-bg: #2b2d30;
+      --dropdown-fg: #f0f0f0;
+      --taskbar-bg: #2b2d30;
+      --start-bg: #35383c;
+      --start-fg: #f0f0f0;
+    }
+
+    body.win-xp {
+      --radius-win: 6px;
+      --radius-ctrl: 3px;
+      --bg-desktop: linear-gradient(180deg, #1b65cc 0%, #5899e2 56%, #4e8c28 56%, #3c751a 100%);
+      --win-face: #ece9d8;
+      --win-face-alt: #ece9d8;
+      --bevel-light: #ffffff;
+      --bevel-mid-light: #f5f4ea;
+      --bevel-shadow: #aca899;
+      --bevel-dark: #003c74;
+      --title-grad: linear-gradient(180deg, #0997ff 0%, #0053ee 15%, #0050ee 82%, #06f 100%);
+      --title-text: #ffffff;
+      --btn-bg: linear-gradient(180deg, #ffffff 0%, #ecebe5 86%, #d8d0c4 100%);
+      --btn-text: #000000;
+      --btn-primary-ring: #003c74;
+      --group-title: #003399;
+      --input-bg: #ffffff;
+      --input-fg: #000000;
+      --status-bg: #ece9d8;
+      --card-bg: #f5f4ea;
+      --banner-bg: #ffffe1;
+      --text-main: #000000;
+      --text-muted: #4b4b4b;
+      --highlight-bg: #316ac5;
+      --highlight-fg: #ffffff;
+      --dropdown-bg: #ffffff;
+      --dropdown-fg: #000000;
+      --taskbar-bg: linear-gradient(180deg, #3168d5 0%, #4993e6 9%, #2157d7 18%, #245edb 92%, #1941a5 100%);
+      --start-bg: linear-gradient(180deg, #52b552 0%, #388e3c 16%, #2e7d32 85%, #1b5e20 100%);
+      --start-fg: #ffffff;
+    }
+
+    body.win-xp.is-dark {
+      --bg-desktop: linear-gradient(180deg, #0d1626 0%, #1b2838 56%, #162414 56%, #0f1a0d 100%);
+      --win-face: #25272c;
+      --win-face-alt: #25272c;
+      --bevel-light: #4b4f58;
+      --bevel-mid-light: #353840;
+      --bevel-shadow: #17181c;
+      --bevel-dark: #0c0d10;
+      --title-grad: linear-gradient(180deg, #3b4252 0%, #1e222a 15%, #171a21 85%, #0f1116 100%);
+      --btn-bg: linear-gradient(180deg, #3c4048 0%, #2b2e34 86%, #212328 100%);
+      --btn-text: #f0f2f5;
+      --btn-primary-ring: #66b2ff;
+      --group-title: #7ab8ff;
+      --input-bg: #131518;
+      --input-fg: #66ff99;
+      --status-bg: #1e2024;
+      --card-bg: #1d1f23;
+      --banner-bg: #1c2430;
+      --text-main: #f0f2f5;
+      --text-muted: #9ca3af;
+      --dropdown-bg: #25272c;
+      --dropdown-fg: #f0f2f5;
+      --taskbar-bg: linear-gradient(180deg, #2e333d 0%, #1c1f26 14%, #16181e 90%, #0e1014 100%);
+      --start-bg: linear-gradient(180deg, #3c8c3c 0%, #2a6b2a 20%, #1f541f 85%, #143b14 100%);
+      --start-fg: #ffffff;
+    }
+
+    body.win-vista {
+      --radius-win: 6px;
+      --radius-ctrl: 3px;
+      --bg-desktop: radial-gradient(circle at 25% 20%, #1d809f 0%, #0e4d64 45%, #072233 100%);
+      --win-face: rgba(235, 244, 250, 0.88);
+      --win-face-alt: #f0f4f9;
+      --bevel-light: rgba(255, 255, 255, 0.9);
+      --bevel-mid-light: #e3edf7;
+      --bevel-shadow: #8fa6bc;
+      --bevel-dark: #28425c;
+      --title-grad: linear-gradient(180deg, rgba(64, 134, 184, 0.85) 0%, rgba(25, 76, 118, 0.92) 50%, rgba(16, 56, 92, 0.95) 51%, rgba(34, 98, 148, 0.9) 100%);
+      --title-text: #ffffff;
+      --btn-bg: linear-gradient(180deg, #f2f7fc 0%, #dce8f4 49%, #cfe0f0 50%, #e4eff9 100%);
+      --btn-text: #0f2537;
+      --btn-primary-ring: #3c7fb1;
+      --group-title: #16497a;
+      --input-bg: #ffffff;
+      --input-fg: #0f2537;
+      --status-bg: #e3edf7;
+      --card-bg: #e7f0f8;
+      --banner-bg: #eef7ff;
+      --text-main: #0f2537;
+      --text-muted: #456078;
+      --highlight-bg: #2b78c5;
+      --highlight-fg: #ffffff;
+      --dropdown-bg: #f4f8fc;
+      --dropdown-fg: #0f2537;
+      --taskbar-bg: linear-gradient(180deg, rgba(44, 92, 132, 0.88) 0%, rgba(18, 46, 72, 0.95) 50%, rgba(10, 30, 50, 0.98) 100%);
+      --start-bg: radial-gradient(circle, #5cc8ff 0%, #1976d2 65%, #0d47a1 100%);
+      --start-fg: #ffffff;
+      --win-backdrop: blur(10px);
+    }
+
+    body.win-vista.is-dark {
+      --bg-desktop: radial-gradient(circle at 25% 20%, #0f3a4a 0%, #081e2c 50%, #030c14 100%);
+      --win-face: rgba(24, 34, 46, 0.88);
+      --win-face-alt: #1b2430;
+      --bevel-light: rgba(110, 165, 215, 0.45);
+      --bevel-mid-light: #2a394a;
+      --bevel-shadow: #111822;
+      --bevel-dark: #070b10;
+      --title-grad: linear-gradient(180deg, rgba(35, 72, 106, 0.9) 0%, rgba(14, 34, 54, 0.95) 50%, rgba(8, 22, 36, 0.98) 51%, rgba(20, 48, 74, 0.92) 100%);
+      --btn-bg: linear-gradient(180deg, #2d3e50 0%, #202d3b 49%, #192430 50%, #243342 100%);
+      --btn-text: #e6f1fa;
+      --btn-primary-ring: #58b4ff;
+      --group-title: #7cc4ff;
+      --input-bg: #0f161f;
+      --input-fg: #66ffcc;
+      --status-bg: #17202b;
+      --card-bg: #161f29;
+      --banner-bg: #172636;
+      --text-main: #e6f1fa;
+      --text-muted: #93adc4;
+      --dropdown-bg: #1b2430;
+      --dropdown-fg: #e6f1fa;
+      --taskbar-bg: linear-gradient(180deg, rgba(24, 48, 72, 0.9) 0%, rgba(10, 22, 36, 0.96) 50%, rgba(5, 12, 20, 0.98) 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Tahoma", "MS Sans Serif", "Segoe UI", Arial, sans-serif;
+      font-size: 13px;
+      background: var(--bg-desktop);
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .xp-window {
+      background: var(--win-face);
+      backdrop-filter: var(--win-backdrop);
+      -webkit-backdrop-filter: var(--win-backdrop);
+      border-top: 2px solid var(--bevel-light);
+      border-left: 2px solid var(--bevel-light);
+      border-right: 2px solid var(--bevel-dark);
+      border-bottom: 2px solid var(--bevel-dark);
+      box-shadow:
+        inset 1px 1px 0 var(--bevel-mid-light),
+        inset -1px -1px 0 var(--bevel-shadow),
+        4px 4px 12px rgba(0, 0, 0, 0.35);
+      border-radius: var(--radius-win) var(--radius-win) 0 0;
+      padding: 2px;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    body.win-vista .xp-window {
+      border-radius: var(--radius-win);
+      padding: 4px;
+    }
+
+    .xp-window.minimized {
+      transform: scale(0.95) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .xp-window.maximized {
+      max-width: 100% !important;
+      width: 100% !important;
+      min-height: calc(100vh - 38px);
+    }
+
+    .xp-titlebar {
+      background: var(--title-grad);
+      color: var(--title-text);
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-radius: calc(var(--radius-win) - 2px) calc(var(--radius-win) - 2px) 0 0;
+    }
+
+    .xp-win-btn {
+      width: 24px;
+      height: 22px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-top: 2px solid var(--bevel-light);
+      border-left: 2px solid var(--bevel-light);
+      border-right: 2px solid var(--bevel-dark);
+      border-bottom: 2px solid var(--bevel-dark);
+      border-radius: var(--radius-ctrl);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+
+    @media (min-width: 640px) {
+      .xp-win-btn {
+        width: 21px;
+        height: 19px;
+        font-size: 10px;
+      }
+    }
+
+    .xp-win-btn:active {
+      border-top: 2px solid var(--bevel-dark);
+      border-left: 2px solid var(--bevel-dark);
+      border-right: 2px solid var(--bevel-light);
+      border-bottom: 2px solid var(--bevel-light);
+    }
+
+    .xp-menubar {
+      background: var(--win-face-alt);
+      border-bottom: 1px solid var(--bevel-shadow);
+      padding: 3px 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      position: relative;
+    }
+
+    .xp-menu-item {
+      padding: 5px 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-ctrl);
+      color: var(--text-main);
+      background: transparent;
+      font-size: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .xp-menu-item {
+        padding: 2px 7px;
+      }
+    }
+
+    .xp-menu-item:hover,
+    .xp-menu-item.active {
+      background: var(--highlight-bg);
+      color: var(--highlight-fg);
+    }
+
+    .xp-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 215px;
+      background: var(--dropdown-bg);
+      border-top: 2px solid var(--bevel-light);
+      border-left: 2px solid var(--bevel-light);
+      border-right: 2px solid var(--bevel-dark);
+      border-bottom: 2px solid var(--bevel-dark);
+      border-radius: var(--radius-ctrl);
+      z-index: 40;
+      padding: 2px;
+      color: var(--dropdown-fg);
+    }
+
+    .xp-dropdown-row {
+      padding: 8px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .xp-dropdown-row {
+        padding: 4px 10px;
+      }
+    }
+
+    .xp-dropdown-row:hover {
+      background: var(--highlight-bg);
+      color: var(--highlight-fg);
+    }
+
+    .win-inner-body {
+      background: var(--win-face-alt);
+    }
+
+    .xp-groupbox {
+      border: 1px solid var(--bevel-shadow);
+      box-shadow: 1px 1px 0 var(--bevel-light);
+      border-radius: var(--radius-ctrl);
+      padding: 14px 10px 10px;
+      position: relative;
+      background: var(--win-face-alt);
+    }
+
+    @media (min-width: 640px) {
+      .xp-groupbox {
+        padding: 14px 12px 12px;
+      }
+    }
+
+    .xp-groupbox-legend {
+      position: absolute;
+      top: -9px;
+      left: 10px;
+      background: var(--win-face-alt);
+      padding: 0 5px;
+      color: var(--group-title);
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .xp-sunken {
+      background: var(--input-bg);
+      color: var(--input-fg);
+      border-top: 2px solid var(--bevel-shadow);
+      border-left: 2px solid var(--bevel-shadow);
+      border-right: 2px solid var(--bevel-light);
+      border-bottom: 2px solid var(--bevel-light);
+      border-radius: var(--radius-ctrl);
+      font-family: "Consolas", "Lucida Console", "Courier New", monospace;
+      font-size: 12px;
+      user-select: text;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+
+    .xp-sunken:focus {
+      outline: none;
+    }
+
+    .xp-btn {
+      background: var(--btn-bg);
+      border-top: 2px solid var(--bevel-light);
+      border-left: 2px solid var(--bevel-light);
+      border-right: 2px solid var(--bevel-dark);
+      border-bottom: 2px solid var(--bevel-dark);
+      border-radius: var(--radius-ctrl);
+      min-height: 44px;
+      padding: 8px 14px;
+      font-family: "Tahoma", "MS Sans Serif", sans-serif;
+      font-size: 12.5px;
+      color: var(--btn-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+
+    @media (min-width: 640px) {
+      .xp-btn {
+        min-height: 30px;
+        padding: 4px 12px;
+        font-size: 12px;
+      }
+    }
+
+    .xp-btn:active:not(:disabled) {
+      border-top: 2px solid var(--bevel-dark);
+      border-left: 2px solid var(--bevel-dark);
+      border-right: 2px solid var(--bevel-light);
+      border-bottom: 2px solid var(--bevel-light);
+    }
+
+    .xp-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .xp-btn-primary {
+      font-weight: bold;
+      outline: 1px solid var(--btn-primary-ring);
+    }
+
+    .xp-card {
+      background: var(--card-bg);
+      border-top: 1px solid var(--bevel-shadow);
+      border-left: 1px solid var(--bevel-shadow);
+      border-right: 1px solid var(--bevel-light);
+      border-bottom: 1px solid var(--bevel-light);
+      border-radius: var(--radius-ctrl);
+      color: var(--text-main);
+    }
+
+    .xp-muted {
+      color: var(--text-muted);
+    }
+
+    .xp-statusbar {
+      background: var(--status-bg);
+      padding: 4px 2px 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-main);
+    }
+
+    .xp-status-panel {
+      border-top: 1px solid var(--bevel-shadow);
+      border-left: 1px solid var(--bevel-shadow);
+      border-right: 1px solid var(--bevel-light);
+      border-bottom: 1px solid var(--bevel-light);
+      border-radius: var(--radius-ctrl);
+      padding: 2px 8px;
+      background: var(--status-bg);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .desktop-icon {
+      min-width: 74px;
+      min-height: 66px;
+      padding: 6px 4px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-ctrl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      color: #ffffff;
+      background: transparent;
+      touch-action: manipulation;
+    }
+
+    body.win-31:not(.is-dark) .desktop-icon {
+      color: #000000;
+    }
+
+    body.win-31:not(.is-dark) .desktop-icon span {
+      text-shadow: none;
+    }
+
+    .desktop-icon span {
+      padding: 1px 3px;
+      text-shadow: 1px 1px 0 #000000;
+    }
+
+    .desktop-icon:hover span,
+    .desktop-icon:focus span {
+      background: var(--highlight-bg);
+      color: var(--highlight-fg);
+      outline: 1px dotted #ffff00;
+    }
+
+    .xp-taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 38px;
+      background: var(--taskbar-bg);
+      border-top: 2px solid var(--bevel-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      padding: 2px 4px;
+    }
+
+    @media (min-width: 640px) {
+      .xp-taskbar {
+        height: 32px;
+      }
+    }
+
+    .xp-start-btn {
+      height: 100%;
+      padding: 0 11px;
+      background: var(--start-bg);
+      border-top: 2px solid var(--bevel-light);
+      border-left: 2px solid var(--bevel-light);
+      border-right: 2px solid var(--bevel-dark);
+      border-bottom: 2px solid var(--bevel-dark);
+      border-radius: var(--radius-ctrl);
+      color: var(--start-fg);
+      font-weight: bold;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .taskbar-active-window {
+      height: 100%;
+      padding: 0 10px;
+      background: var(--win-face-alt);
+      border-top: 2px solid var(--bevel-dark);
+      border-left: 2px solid var(--bevel-dark);
+      border-right: 2px solid var(--bevel-light);
+      border-bottom: 2px solid var(--bevel-light);
+      border-radius: var(--radius-ctrl);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .xp-balloon {
+      position: fixed;
+      bottom: 46px;
+      right: 12px;
+      left: 12px;
+      max-width: 340px;
+      margin-left: auto;
+      background: var(--balloon-bg);
+      border: 1px solid var(--balloon-border);
+      border-radius: var(--radius-ctrl);
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+      padding: 9px 11px;
+      z-index: 60;
+      color: var(--balloon-fg);
+      font-size: 12px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .xp-balloon.hidden-balloon {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="pb-14 sm:pb-12">
+
+  <div class="max-w-7xl mx-auto px-2 sm:px-6 pt-2 sm:pt-6 flex flex-col lg:flex-row items-stretch lg:items-start gap-2.5 sm:gap-4">
+
+    <aside class="grid grid-cols-4 lg:flex lg:flex-col gap-1.5 sm:gap-3 shrink-0">
+      <button type="button" onclick="restoreMainWindow()" class="desktop-icon w-full lg:w-[88px]" title="Open HoYoWish Link Extractor">
+        <svg class="w-8 h-8 mb-1" viewBox="0 0 32 32" fill="none">
+          <rect x="2" y="3" width="28" height="26" fill="#C0C0C0" stroke="#000000" stroke-width="2"/>
+          <rect x="4" y="5" width="24" height="5" fill="#000080"/>
+          <rect x="5" y="12" width="22" height="14" fill="#FFFFFF" stroke="#808080" stroke-width="1"/>
+          <path d="M16 14L17.5 17.5L21 19L17.5 20.5L16 24L14.5 20.5L11 19L14.5 17.5L16 14Z" fill="#F59E0B" stroke="#000000" stroke-width="1"/>
+        </svg>
+        <span class="text-[10.5px] sm:text-[11px] leading-tight">EXTRACT.EXE</span>
+      </button>
+
+      <a href="https://paimon.moe/wish/import" target="_blank" rel="noopener noreferrer" class="desktop-icon w-full lg:w-[88px]" title="Open Paimon.moe Wish Import">
+        <svg class="w-8 h-8 mb-1" viewBox="0 0 32 32" fill="none">
+          <rect x="3" y="3" width="26" height="26" fill="#008080" stroke="#000000" stroke-width="2"/>
+          <rect x="5" y="5" width="22" height="22" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M16 8L18.2 13.8L24 16L18.2 18.2L16 24L13.8 18.2L8 16L13.8 13.8L16 8Z" fill="#FFFF00" stroke="#000000" stroke-width="1"/>
+        </svg>
+        <span class="text-[10.5px] sm:text-[11px] leading-tight">Paimon.moe</span>
+      </a>
+
+      <button type="button" onclick="cycleWinVersion()" class="desktop-icon w-full lg:w-[88px]" title="Switch Windows Version (3.1 / 98 / 2000 / XP / Vista)">
+        <svg class="w-8 h-8 mb-1" viewBox="0 0 32 32" fill="none">
+          <rect x="3" y="4" width="26" height="20" fill="#C0C0C0" stroke="#000000" stroke-width="2"/>
+          <rect x="6" y="7" width="9" height="6" fill="#FF0000"/>
+          <rect x="17" y="7" width="9" height="6" fill="#00AA00"/>
+          <rect x="6" y="15" width="9" height="6" fill="#0000FF"/>
+          <rect x="17" y="15" width="9" height="6" fill="#FFCC00"/>
+          <rect x="12" y="24" width="8" height="3" fill="#808080" stroke="#000000" stroke-width="1.5"/>
+          <rect x="8" y="27" width="16" height="2" fill="#000000"/>
+        </svg>
+        <span id="desktopWinLabel" class="text-[10.5px] sm:text-[11px] leading-tight">Win 95/98</span>
+      </button>
+
+      <button type="button" onclick="cycleColorMode()" class="desktop-icon w-full lg:w-[88px]" title="Cycle Auto / Light / Dark Mode">
+        <svg class="w-8 h-8 mb-1" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="4" width="24" height="24" fill="#000080" stroke="#000000" stroke-width="2"/>
+          <path d="M16 9A7 7 0 1 0 22.5 18.5A5.5 5.5 0 1 1 16 9Z" fill="#FFFF00"/>
+        </svg>
+        <span id="desktopModeLabel" class="text-[10.5px] sm:text-[11px] leading-tight">Mode: Auto</span>
+      </button>
+    </aside>
+
+    <main id="mainWindow" class="xp-window w-full max-w-4xl mx-auto">
+
+      <div class="xp-titlebar" ondblclick="toggleMaximize()">
+        <div class="flex items-center gap-2 min-w-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+            <rect x="1" y="1" width="14" height="14" fill="#C0C0C0" stroke="#000000" stroke-width="1"/>
+            <path d="M8 3L9.5 6.5L13 8L9.5 9.5L8 13L6.5 9.5L3 8L6.5 6.5L8 3Z" fill="#FFFF00" stroke="#000000" stroke-width="1"/>
+          </svg>
+          <span id="windowTitleText" class="font-bold text-xs sm:text-[13px] truncate">HoYoWish Link Extractor — Windows 95 / 98</span>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="minimizeWindow()" class="xp-win-btn" title="Minimize" aria-label="Minimize">
+            <span class="translate-y-[3px]">_</span>
+          </button>
+          <button type="button" onclick="toggleMaximize()" class="xp-win-btn hidden sm:inline-flex" title="Maximize" aria-label="Maximize">
+            <span class="w-2.5 h-2.5 border border-current border-t-2 inline-block"></span>
+          </button>
+          <button type="button" onclick="minimizeWindow()" class="xp-win-btn" title="Close" aria-label="Close">
+            <span>✕</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="xp-menubar" aria-label="Application Menu">
+        <div class="relative">
+          <button type="button" onclick="toggleMenu('fileMenu')" class="xp-menu-item"><u>F</u>ile</button>
+          <div id="fileMenu" class="xp-dropdown hidden">
+            <div class="xp-dropdown-row" onclick="pasteFromClipboard(); closeMenus()">
+              <span>Paste Logcat</span><span class="text-[10px] opacity-75">Ctrl+V</span>
+            </div>
+            <div class="xp-dropdown-row" onclick="loadSampleLog(); closeMenus()">
+              <span>Load Sample Log</span><span class="text-[10px] opacity-75">F2</span>
+            </div>
+            <hr class="my-1 border-gray-500/60" />
+            <div class="xp-dropdown-row" onclick="clearAll(); closeMenus()">
+              <span>Clear All</span><span class="text-[10px] opacity-75">Esc</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button type="button" onclick="toggleMenu('winVerMenu')" class="xp-menu-item"><u>W</u>indows Version</button>
+          <div id="winVerMenu" class="xp-dropdown hidden">
+            <div class="xp-dropdown-row" onclick="setWinVersion('win-31'); closeMenus()">
+              <span>Windows 3.1 (1992)</span><span id="check-ver-win-31" class="hidden">✓</span>
+            </div>
+            <div class="xp-dropdown-row" onclick="setWinVersion('win-98'); closeMenus()">
+              <span>Windows 95 / 98 (1998)</span><span id="check-ver-win-98">✓</span>
+            </div>
+            <div class="xp-dropdown-row" onclick="setWinVersion('win-2000'); closeMenus()">
+              <span>Windows 2000 (2000)</span><span id="check-ver-win-2000" class="hidden">✓</span>
+            </div>
+            <div class="xp-dropdown-row" onclick="setWinVersion('win-xp'); closeMenus()">
+              <span>Windows XP (2001)</span><span id="check-ver-win-xp" class="hidden">✓</span>
+            </div>
+            <div class="xp-dropdown-row" onclick="setWinVersion('win-vista'); closeMenus()">
+              <span>Windows Vista / 7 (2007)</span><span id="check-ver-win-vista" class="hidden">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button type="button" onclick="toggleMenu('themeMenu')" class="xp-menu-item"><u>C</u>olor Mode</button>
+          <div id="themeMenu" class="xp-dropdown hidden">
+            <div class="xp-dropdown-row" onclick="setColorMode('auto'); closeMenus()">
+              <span>Browser Auto (Light/Dark)</span><span id="check-mode-auto">✓</span>
+            </div>
+            <div class="xp-dropdown-row" onclick="setColorMode('light'); closeMenus()">
+              <span>Force Light Mode</span><span id="check-mode-light" class="hidden">✓</span>
+            </div>
+            <div class="xp-dropdown-row" onclick="setColorMode('dark'); closeMenus()">
+              <span>Force Dark Mode</span><span id="check-mode-dark" class="hidden">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button type="button" onclick="toggleMenu('helpMenu')" class="xp-menu-item"><u>H</u>elp</button>
+          <div id="helpMenu" class="xp-dropdown hidden">
+            <div class="xp-dropdown-row" onclick="toggleReadmeModal(true); closeMenus()">
+              <span>How to Use with LogFox</span>
+            </div>
+            <div class="xp-dropdown-row" onclick="showBalloon('HoYoWish Link Extractor runs 100% locally in your browser. Your authkey never leaves your device.'); closeMenus()">
+              <span>Privacy & Security Info</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ml-auto flex items-center gap-1 pr-0.5">
+          <select id="winVerQuickSelect" onchange="setWinVersion(this.value)" aria-label="Windows Version" class="xp-card px-1.5 py-1 sm:py-0.5 text-[11px] font-bold cursor-pointer">
+            <option value="win-31">Win 3.1</option>
+            <option value="win-98" selected>Win 95/98</option>
+            <option value="win-2000">Win 2000</option>
+            <option value="win-xp">Win XP</option>
+            <option value="win-vista">Win Vista/7</option>
+          </select>
+          <button type="button" id="quickModeBtn" onclick="cycleColorMode()" class="px-2 py-1 sm:py-0.5 text-[11px] font-bold cursor-pointer xp-card" title="Switch Auto / Light / Dark Mode">
+            🌓 Auto
+          </button>
+        </div>
+      </nav>
+
+      <div class="win-inner-body p-2.5 sm:p-4 space-y-3.5 sm:space-y-4">
+
+        <div class="flex items-start sm:items-center gap-2.5 px-3 py-2" style="background: var(--banner-bg); border: 1px solid var(--bevel-shadow);">
+          <svg class="w-6 h-6 shrink-0 mt-0.5 sm:mt-0" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="#FFFF00" stroke="#000000" stroke-width="1.5"/>
+            <text x="12" y="17" text-anchor="middle" fill="#000000" font-family="Times New Roman, serif" font-weight="bold" font-size="15">i</text>
+          </svg>
+          <div class="text-[11.5px] sm:text-[12px] leading-snug">
+            <span class="font-bold">Local Offline Parser:</span> Tap <span class="font-bold">Paste from Clipboard</span> after copying the <code class="px-1 border border-current/25">OnGetWebViewPageFinish</code> log line from LogFox.
+          </div>
+        </div>
+
+        <section class="xp-groupbox">
+          <span class="xp-groupbox-legend">1. Paste Raw Logcat Output</span>
+
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 mb-2.5">
+            <button type="button" onclick="pasteFromClipboard()" class="xp-btn col-span-2 sm:col-span-1 font-bold">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                <rect x="4" y="3" width="9" height="11" fill="#FFF" stroke="#000" stroke-width="1.2"/>
+                <rect x="6" y="1.5" width="5" height="2.5" fill="#808080" stroke="#000" stroke-width="1"/>
+              </svg>
+              Paste from Clipboard
+            </button>
+            <button type="button" onclick="loadSampleLog()" class="xp-btn">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                <path d="M3 2H10L13 5V14H3V2Z" fill="#FFF" stroke="#000" stroke-width="1.2"/>
+                <path d="M5 7H11M5 10H9" stroke="#000080" stroke-width="1.2"/>
+              </svg>
+              Sample Log
+            </button>
+            <button type="button" onclick="clearAll()" class="xp-btn">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                <path d="M4 4L12 12M12 4L4 12" stroke="#CC0000" stroke-width="2"/>
+              </svg>
+              Clear
+            </button>
+          </div>
+
+          <textarea
+            id="rawInput"
+            rows="5"
+            spellcheck="false"
+            oninput="extractWishUrl(false)"
+            placeholder="Paste your LogFox log entry here, e.g.:&#10;1797094111.694 10293 4755 4755 I UnityUtils.sendUnityMessage(L:8): send unity message:...,func :OnGetWebViewPageFinish,message:https://gs.hoyoverse.com/genshin/event/...#/log"
+            class="xp-sunken w-full p-2.5 resize-y leading-relaxed"
+          ></textarea>
+
+          <div class="mt-2.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+            <div id="multiUrlPickerWrap" class="hidden flex flex-col sm:flex-row sm:items-center gap-1.5">
+              <label for="urlSelector" class="text-[11px] font-bold" style="color: var(--group-title);">Multiple URLs found:</label>
+              <select id="urlSelector" onchange="selectCandidateUrl()" class="xp-sunken px-2 py-2 sm:py-1 text-[11.5px] w-full sm:w-auto"></select>
+            </div>
+            <button type="button" onclick="extractWishUrl(true)" class="xp-btn xp-btn-primary w-full sm:w-auto sm:ml-auto">
+              <span>Extract Wish URL &gt;&gt;</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="xp-groupbox">
+          <span class="xp-groupbox-legend">Link Diagnostics</span>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="xp-card px-2.5 py-2">
+              <div class="text-[10px] uppercase tracking-wider xp-muted">Server Region</div>
+              <div id="diagRegion" class="font-bold text-[12px] mt-0.5 truncate">—</div>
+            </div>
+            <div class="xp-card px-2.5 py-2">
+              <div class="text-[10px] uppercase tracking-wider xp-muted">Game / Build</div>
+              <div id="diagVersion" class="font-bold text-[12px] mt-0.5 truncate">—</div>
+            </div>
+            <div class="xp-card px-2.5 py-2">
+              <div class="text-[10px] uppercase tracking-wider xp-muted">Authkey Status</div>
+              <div id="diagAuth" class="font-bold text-[12px] mt-0.5 truncate">—</div>
+            </div>
+            <div class="xp-card px-2.5 py-2">
+              <div class="text-[10px] uppercase tracking-wider xp-muted">URL Length</div>
+              <div id="diagLength" class="font-bold text-[12px] mt-0.5 truncate">0 chars</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="xp-groupbox">
+          <span class="xp-groupbox-legend">2. Extracted Wish URL</span>
+
+          <textarea
+            id="extractedOutput"
+            rows="4"
+            readonly
+            spellcheck="false"
+            placeholder="Your clean HoYoverse Wish URL will appear here automatically..."
+            class="xp-sunken w-full p-2.5 resize-y leading-relaxed"
+          ></textarea>
+
+          <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <div id="copyFeedback" class="text-[11.5px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 min-h-[20px]"></div>
+
+            <div class="grid grid-cols-1 sm:flex items-center gap-2 sm:ml-auto">
+              <button id="copyBtn" type="button" onclick="copyWishUrl()" disabled class="xp-btn xp-btn-primary w-full sm:w-auto">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                  <rect x="5" y="5" width="8" height="9" fill="#FFF" stroke="#000" stroke-width="1.3"/>
+                  <path d="M3 11V2.5H10.5" stroke="currentColor" stroke-width="1.3"/>
+                </svg>
+                Copy Wish URL
+              </button>
+
+              <a
+                href="https://paimon.moe/wish/import"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="xp-btn no-underline w-full sm:w-auto"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 2L9.5 6.5L14 8L9.5 9.5L8 14L6.5 9.5L2 8L6.5 6.5L8 2Z" fill="#FFFF00" stroke="#000000" stroke-width="1"/>
+                </svg>
+                Open Paimon.moe
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="xp-statusbar">
+        <div class="xp-status-panel flex-1 min-w-[150px]">
+          <span id="statusDot" class="w-2.5 h-2.5 bg-amber-500 inline-block shrink-0 border border-black/40"></span>
+          <span id="statusText" class="truncate">Ready — Waiting for Logcat input</span>
+        </div>
+        <div class="xp-status-panel">
+          <span>Region: <strong id="statusRegion">N/A</strong></span>
+        </div>
+        <div class="xp-status-panel">
+          <span>Length: <strong id="statusChars">0</strong></span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="readmeModal" class="fixed inset-0 bg-black/55 z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="xp-window w-full max-w-lg">
+      <div class="xp-titlebar">
+        <span class="font-bold text-xs">README.TXT - Notepad</span>
+        <button type="button" onclick="toggleReadmeModal(false)" class="xp-win-btn">✕</button>
+      </div>
+      <div class="p-3.5 font-mono text-xs leading-relaxed space-y-2" style="background: var(--win-face-alt); color: var(--text-main);">
+        <p class="font-bold">=== HoYoWish Link Extractor Guide ===</p>
+        <p>1. Open LogFox (with Shizuku running) and clear previous logs.</p>
+        <p>2. Filter LogFox by: <strong>OnGetWebViewPageFinish</strong></p>
+        <p>3. Open Genshin Impact -&gt; Wish -&gt; History and let it load.</p>
+        <p>4. Copy the entire log line in LogFox and tap <strong>Paste from Clipboard</strong>.</p>
+        <p>5. Tap <strong>Copy Wish URL</strong> and paste into Paimon.moe's Wish Importer.</p>
+        <div class="pt-2 text-right">
+          <button type="button" onclick="toggleReadmeModal(false)" class="xp-btn xp-btn-primary w-full sm:w-auto">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="xpBalloon" class="xp-balloon hidden-balloon" role="status">
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex items-center gap-1.5 font-bold text-xs">
+        <span class="w-4 h-4 bg-[#000080] text-white inline-flex items-center justify-center text-[10px]">i</span>
+        <span>System Notification</span>
+      </div>
+      <button type="button" onclick="hideBalloon()" class="text-xs font-bold px-1.5 py-0.5 hover:bg-black/10">✕</button>
+    </div>
+    <p id="balloonText" class="mt-1 leading-snug">Wish URL copied to clipboard!</p>
+  </div>
+
+  <div class="xp-taskbar">
+    <div class="flex items-center h-full gap-1.5 min-w-0">
+      <button type="button" onclick="cycleWinVersion()" class="xp-start-btn shrink-0" title="Click to switch Windows Version">
+        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="2" width="5" height="5" fill="#FF0000"/>
+          <rect x="9" y="2" width="5" height="5" fill="#00AA00"/>
+          <rect x="2" y="9" width="5" height="5" fill="#0000FF"/>
+          <rect x="9" y="9" width="5" height="5" fill="#FFCC00"/>
+        </svg>
+        <span id="startBtnLabel">Start</span>
+      </button>
+
+      <div class="h-[22px] w-[2px] bg-[#808080] border-r border-white shrink-0"></div>
+
+      <button type="button" onclick="restoreMainWindow()" class="taskbar-active-window">
+        <span class="w-2 h-2 bg-[#000080] shrink-0"></span>
+        <span class="truncate">HoYoWish Link Extractor</span>
+      </button>
+    </div>
+
+    <div class="xp-status-panel h-full shrink-0 gap-2">
+      <button type="button" onclick="cycleColorMode()" class="px-1 text-[11px] cursor-pointer bg-transparent border-0" title="Toggle Auto / Light / Dark Mode">
+        <span id="trayModeIcon">🌓</span>
+      </button>
+      <span id="trayClock" class="text-[11px]">12:00 AM</span>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLE_LOG = `1797094111.694 10293  4755  4755 I UnityUtils.sendUnityMessage(L:8): send unity message:1797094110414,func :OnGetWebViewPageFinish,message:https://gs.hoyoverse.com/genshin/event/e20190909gacha-df01aea2/index.html?win_mode=fullscreen&no_joypad_close=1&authkey_ver=1&sign_type=2&auth_appid=webview_gacha&init_type=301&gacha_id=63b9ded06306324b49d66968ca2f4b17d87f9b6a&timestamp=1793749766&lang=en&device_type=mobile&game_version=OSRELAndroid7.2.0_R49530578_S49684090_D49419538&plat_type=android&region=os_asia&authkey=arDmnk2SozgKsYQPIsPe5dFTKBIvDJs202sdLu%2fHJrn8UrLBwCKRHesFsHrVS8II3OcuKo83%2f3kL%2fb0SWGHJu7S0fLnzGz8IuajzvV4N0lMU79K0suSGzYKieQOoSn1epKRReMm%2fI86lJd9Iclp%2b0QXiaOGCJzwaCwF%2bbBlGu7OcZRKHx%2b0ATQBMtryv3GhpYI5ddB7Tzf6dAi6ACpn9TNxy3Faqp5Wuf9dQQrNeG738j3fmKg9xrfb%2bZrjb2ScQmxw0tE0gkbsD2WC75AaNcLVfFqnxQPAM1fXY2La1a%2fae2i9%2bld3GoKDj9E%2fgCmckugzv4OlW1bnpFUoAUTzL0ys2DpW8FQt5wl83kbKSXRDpC6Q692NyrdqNK%2bGkwv7rNouLaddJUwJv3YuByCLxq88SWKxjPku79pY8X7GQKfCOWuELNn2n%2brQHoCnGkse5kdbnQnq66o%2frlaLj88wGx0%2byuBBWdc1V%2fqCeGPvBQrkd2co3dmczSwK4zkJ4U2Wg%2fj1EVvxQ5W8GiqFI5c%2fZCbg4y102L9587fdDMVJ%2bp4h7m8hLovL0BCDTXY4DJpZIdmmwaoWA1l9vOoJrTHlFn5avflgEPqd2hHE13hUBKixaWhlo4GZLGsTCHee8w%2f4R3sMpQC5ul4EyiNOUpa%2bKz9c80qfv5AqSOzyYSjMCBmvBXj6G3UzTwDsihwX9i4a%2b3aoS1Q%2fnfAVDIfLDPLRxqFjk7R9ixtWIX1%2frEME%2fmw1mMbve6yBlxzAy1EHJRvR3sIcEOm0nd2KbIicxmbKZuwVt4esARN4cVuQSKWdE02ul5w0vuDeSTH45xdSnOVxx926xgiMSnMPNF55WdKDOu2rh5bkIKFk0ROirc4q2vs6I5hKMkJFGkz9p16JDUuGll60AybeemyMTiyYZHeMnyuF7idGq7mEHvHgiI1txd%2bcMznyGwkETSuvRi9Bdo4Q%2fWoHAKds%2fyEmsvE0Hv2pINX9sN%2bqX1egM26rCliCtscz6zQCivNDZqXmPp5IEOYw0Hbqk3VxeqH%2b3Ik99mruFJbqnEB49gLNhX8BMwhwP2IhKM0QX7CikxlYRngpf0PooevGgdM%2bs%2bZhr7MhQk%2f4gjO6zdP4dJssxK9eoYbIRPsph%2b8GexbOedCDNgsDJtjfN13PQIPEUoHByhqrT20GIvAK1de0EUdP1%2bvrQQVSBwNo8dO16vPUvjL5nZOFY8NYGJBtz%2b6nARZbpOLN%2fOj%2f8rjXd6exmPUj0%2fUgP0q2flJPzSMRtzjUJuc4s8MCwVQOsaCh5e7rjZtfWb54AMw4%2fmg2y30pHUaSJuq8ObLIhDTs8ueF2djPZ1aT%2fo5Q%2bJnt6Ep9xhreGWzvEDOExVgHpjdJfRWelUwcw25oHxftvMKQQuvmziKDpvbjP6nlvGfM3ULdMuseBz9sNu8uWi4GohM5aW2W3x5hMGhuzlqYbEpHGOv3K37%2bFR78u2VY6GmVqrjrF25pibX0zlP61kPP%2b9tJjHUh5JHzeUyGZOBjnby5K1bpXJKASa2XTlohf8Vo7j0f0%2fjF%2bf3ZZdc8nguQ%2bs50KEiV7w%2ftU5%2bJH61oQgiHpUqTodYLHlLs1vcBe%2b7efRMNTOlIYc8WG%2bY9HniUgw%2bbJ7WB3pprN6pubYXyCk%2b%2f94%2fquNx%2fvA3J%2bNhuSCeaD35h0VDC%2fb1teem3X8I26ZRIYeyE6xsz94rSQI29lyps%3d&game_biz=hk4e_global#/log`;
+
+    const REGION_LABELS = {
+      os_asia: "Asia (os_asia)",
+      os_usa: "America (os_usa)",
+      os_euro: "Europe (os_euro)",
+      os_cht: "TW / HK / MO (os_cht)",
+      cn_gf01: "CN Celestia (cn_gf01)",
+      cn_qd01: "CN Irminsul (cn_qd01)",
+      prod_official_asia: "Asia (prod_official_asia)",
+      prod_official_usa: "America (prod_official_usa)",
+      prod_official_eur: "Europe (prod_official_eur)",
+      prod_official_cht: "TW/HK/MO (prod_official_cht)"
+    };
+
+    const WIN_VERSIONS = [
+      { id: "win-31", short: "Win 3.1", full: "Windows 3.1", startText: "Program Mgr" },
+      { id: "win-98", short: "Win 95/98", full: "Windows 95 / 98", startText: "Start" },
+      { id: "win-2000", short: "Win 2000", full: "Windows 2000", startText: "Start" },
+      { id: "win-xp", short: "Win XP", full: "Windows XP", startText: "start" },
+      { id: "win-vista", short: "Win Vista/7", full: "Windows Vista / 7", startText: "Start" }
+    ];
+
+    const COLOR_MODES = ["auto", "light", "dark"];
+    let currentModeIndex = 0;
+    let currentWinVer = "win-98";
+    let detectedCandidates = [];
+    let balloonTimer = null;
+
+    function cleanUrlArtifacts(rawUrl) {
+      return rawUrl.replace(/["'<>\]\),;]+$/g, "").trim();
+    }
+
+    function extractAllCandidates(text) {
+      const candidates = [];
+      const seen = new Set();
+
+      const msgRegex = /message\s*:\s*(https:\/\/[^\s"'<>]+)/gi;
+      let match;
+      while ((match = msgRegex.exec(text)) !== null) {
+        const cleaned = cleanUrlArtifacts(match[1]);
+        if (!seen.has(cleaned)) {
+          seen.add(cleaned);
+          candidates.push(cleaned);
+        }
+      }
+
+      const gachaRegex = /https:\/\/[^\s"'<>]+(?:\/log|\/getGachaLog|gacha)[^\s"'<>]*/gi;
+      while ((match = gachaRegex.exec(text)) !== null) {
+        const cleaned = cleanUrlArtifacts(match[0]);
+        if (!seen.has(cleaned)) {
+          seen.add(cleaned);
+          candidates.push(cleaned);
+        }
+      }
+
+      if (candidates.length === 0) {
+        const genericHttps = /https:\/\/[^\s"'<>]+/gi;
+        while ((match = genericHttps.exec(text)) !== null) {
+          const cleaned = cleanUrlArtifacts(match[0]);
+          if (!seen.has(cleaned)) {
+            seen.add(cleaned);
+            candidates.push(cleaned);
+          }
+        }
+      }
+
+      return candidates;
+    }
+
+    function extractWishUrl(manualTrigger) {
+      const rawText = document.getElementById("rawInput").value;
+      const outputEl = document.getElementById("extractedOutput");
+      const copyBtn = document.getElementById("copyBtn");
+      const pickerWrap = document.getElementById("multiUrlPickerWrap");
+      const selector = document.getElementById("urlSelector");
+
+      document.getElementById("copyFeedback").textContent = "";
+
+      if (!rawText.trim()) {
+        detectedCandidates = [];
+        outputEl.value = "";
+        copyBtn.disabled = true;
+        pickerWrap.classList.add("hidden");
+        updateDiagnostics("");
+        updateStatus("Ready — Waiting for Logcat input", "amber");
+        return;
+      }
+
+      detectedCandidates = extractAllCandidates(rawText);
+
+      if (detectedCandidates.length === 0) {
+        outputEl.value = "";
+        copyBtn.disabled = true;
+        pickerWrap.classList.add("hidden");
+        updateDiagnostics("");
+        updateStatus("No valid https:// Wish URL detected in input", "red");
+        if (manualTrigger) {
+          showBalloon("No https:// URL found in the pasted text. Make sure you copied the full OnGetWebViewPageFinish line.");
+        }
+        return;
+      }
+
+      if (detectedCandidates.length > 1) {
+        pickerWrap.classList.remove("hidden");
+        selector.innerHTML = "";
+        detectedCandidates.forEach((url, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          const labelTag = idx === detectedCandidates.length - 1 ? " (Latest)" : "";
+          opt.textContent = `URL #${idx + 1}${labelTag} — ${url.slice(0, 46)}...`;
+          selector.appendChild(opt);
+        });
+        selector.value = String(detectedCandidates.length - 1);
+      } else {
+        pickerWrap.classList.add("hidden");
+      }
+
+      const latestUrl = detectedCandidates[detectedCandidates.length - 1];
+      applySelectedUrl(latestUrl);
+    }
+
+    function selectCandidateUrl() {
+      const idx = parseInt(document.getElementById("urlSelector").value, 10);
+      if (!isNaN(idx) && detectedCandidates[idx]) {
+        applySelectedUrl(detectedCandidates[idx]);
+      }
+    }
+
+    function applySelectedUrl(url) {
+      const outputEl = document.getElementById("extractedOutput");
+      const copyBtn = document.getElementById("copyBtn");
+
+      outputEl.value = url;
+      copyBtn.disabled = false;
+      updateDiagnostics(url);
+      updateStatus("Wish URL extracted successfully", "green");
+    }
+
+    function updateDiagnostics(url) {
+      const diagRegion = document.getElementById("diagRegion");
+      const diagVersion = document.getElementById("diagVersion");
+      const diagAuth = document.getElementById("diagAuth");
+      const diagLength = document.getElementById("diagLength");
+      const statusRegion = document.getElementById("statusRegion");
+      const statusChars = document.getElementById("statusChars");
+
+      if (!url) {
+        diagRegion.textContent = "—";
+        diagVersion.textContent = "—";
+        diagAuth.textContent = "—";
+        diagAuth.className = "font-bold text-[12px] mt-0.5 truncate";
+        diagLength.textContent = "0 chars";
+        statusRegion.textContent = "N/A";
+        statusChars.textContent = "0";
+        return;
+      }
+
+      let regionRaw = "";
+      let versionRaw = "";
+      let authkeyRaw = "";
+
+      try {
+        const parsed = new URL(url);
+        regionRaw = parsed.searchParams.get("region") || "";
+        versionRaw = parsed.searchParams.get("game_version") || parsed.searchParams.get("game_biz") || "";
+        authkeyRaw = parsed.searchParams.get("authkey") || "";
+      } catch (err) {
+        const rMatch = url.match(/[?&]region=([^&#]+)/);
+        const vMatch = url.match(/[?&]game_version=([^&#]+)/);
+        const aMatch = url.match(/[?&]authkey=([^&#]+)/);
+        regionRaw = rMatch ? decodeURIComponent(rMatch[1]) : "";
+        versionRaw = vMatch ? decodeURIComponent(vMatch[1]) : "";
+        authkeyRaw = aMatch ? aMatch[1] : "";
+      }
+
+      const prettyRegion = REGION_LABELS[regionRaw] || regionRaw || "Unknown";
+      const shortVersion = versionRaw ? versionRaw.split("_")[0] : "Detected";
+
+      diagRegion.textContent = prettyRegion;
+      diagVersion.textContent = shortVersion;
+      diagLength.textContent = `${url.length} chars`;
+      statusRegion.textContent = regionRaw || "Detected";
+      statusChars.textContent = String(url.length);
+
+      if (authkeyRaw && authkeyRaw.length > 20) {
+        diagAuth.textContent = "Valid Format ✓";
+        diagAuth.className = "font-bold text-[12px] mt-0.5 truncate text-emerald-500";
+      } else {
+        diagAuth.textContent = "Missing / Short";
+        diagAuth.className = "font-bold text-[12px] mt-0.5 truncate text-amber-500";
+      }
+    }
+
+    function updateStatus(message, color) {
+      const statusText = document.getElementById("statusText");
+      const statusDot = document.getElementById("statusDot");
+
+      statusText.textContent = message;
+      statusDot.className = "w-2.5 h-2.5 inline-block shrink-0 border border-black/40 ";
+      if (color === "green") {
+        statusDot.className += "bg-emerald-600";
+      } else if (color === "red") {
+        statusDot.className += "bg-red-600";
+      } else {
+        statusDot.className += "bg-amber-500";
+      }
+    }
+
+    function copyWishUrl() {
+      const outputEl = document.getElementById("extractedOutput");
+      const feedback = document.getElementById("copyFeedback");
+      const url = outputEl.value.trim();
+
+      if (!url) return;
+
+      outputEl.focus();
+      outputEl.select();
+      outputEl.setSelectionRange(0, url.length);
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      }
+
+      if (copied) {
+        feedback.innerHTML = `<span>✓ Copied clean Wish URL! Ready to paste into Paimon.moe.</span>`;
+        updateStatus("Copied Wish URL to clipboard", "green");
+        showBalloon("Success! Wish URL copied to clipboard. Open Paimon.moe and paste it into the importer.");
+      } else {
+        feedback.innerHTML = `<span class="text-amber-500">Selected URL — tap Copy / press Ctrl+C manually.</span>`;
+      }
+    }
+
+    async function pasteFromClipboard() {
+      const inputEl = document.getElementById("rawInput");
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            inputEl.value = text;
+            extractWishUrl(true);
+            return;
+          }
+        }
+        throw new Error("Clipboard read restricted");
+      } catch (err) {
+        inputEl.focus();
+        showBalloon("Tap inside Box 1 and tap 'Paste' from your keyboard/context menu.");
+      }
+    }
+
+    function loadSampleLog() {
+      const inputEl = document.getElementById("rawInput");
+      inputEl.value = SAMPLE_LOG;
+      extractWishUrl(false);
+      showBalloon("Loaded sample OnGetWebViewPageFinish logcat entry.");
+    }
+
+    function clearAll() {
+      document.getElementById("rawInput").value = "";
+      document.getElementById("extractedOutput").value = "";
+      document.getElementById("copyFeedback").textContent = "";
+      document.getElementById("copyBtn").disabled = true;
+      document.getElementById("multiUrlPickerWrap").classList.add("hidden");
+      detectedCandidates = [];
+      updateDiagnostics("");
+      updateStatus("Cleared — Ready for new Logcat input", "amber");
+    }
+
+    function syncDarkBodyClass() {
+      const mode = COLOR_MODES[currentModeIndex];
+      const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const effectiveDark = mode === "dark" || (mode === "auto" && systemDark);
+      document.body.classList.toggle("is-dark", effectiveDark);
+    }
+
+    function setColorMode(mode) {
+      const root = document.documentElement;
+      if (mode === "auto") {
+        root.removeAttribute("data-color-mode");
+        currentModeIndex = 0;
+      } else {
+        root.setAttribute("data-color-mode", mode);
+        currentModeIndex = mode === "light" ? 1 : 2;
+      }
+
+      syncDarkBodyClass();
+
+      document.getElementById("check-mode-auto").classList.toggle("hidden", mode !== "auto");
+      document.getElementById("check-mode-light").classList.toggle("hidden", mode !== "light");
+      document.getElementById("check-mode-dark").classList.toggle("hidden", mode !== "dark");
+
+      const badges = {
+        auto: { btn: "🌓 Auto", icon: "🌓", desktop: "Mode: Auto" },
+        light: { btn: "☀️ Light", icon: "☀️", desktop: "Mode: Light" },
+        dark: { btn: "🌙 Dark", icon: "🌙", desktop: "Mode: Dark" }
+      };
+      document.getElementById("quickModeBtn").textContent = badges[mode].btn;
+      document.getElementById("trayModeIcon").textContent = badges[mode].icon;
+      document.getElementById("desktopModeLabel").textContent = badges[mode].desktop;
+      try {
+        localStorage.setItem("hoyowish_color_mode", mode);
+      } catch (e) {}
+    }
+
+    function cycleColorMode() {
+      currentModeIndex = (currentModeIndex + 1) % COLOR_MODES.length;
+      const nextMode = COLOR_MODES[currentModeIndex];
+      setColorMode(nextMode);
+      const names = {
+        auto: "Browser Auto (System Light/Dark)",
+        light: "Force Light Mode",
+        dark: "Force Dark Mode"
+      };
+      showBalloon(`Color mode set to ${names[nextMode]}.`);
+    }
+
+    function setWinVersion(verId, announce) {
+      const meta = WIN_VERSIONS.find((v) => v.id === verId) || WIN_VERSIONS[1];
+      currentWinVer = meta.id;
+
+      WIN_VERSIONS.forEach((v) => {
+        document.body.classList.remove(v.id);
+        const checkEl = document.getElementById(`check-ver-${v.id}`);
+        if (checkEl) {
+          checkEl.classList.toggle("hidden", v.id !== meta.id);
+        }
+      });
+
+      if (meta.id !== "win-98") {
+        document.body.classList.add(meta.id);
+      }
+
+      document.getElementById("winVerQuickSelect").value = meta.id;
+      document.getElementById("desktopWinLabel").textContent = meta.short;
+      document.getElementById("windowTitleText").textContent = `HoYoWish Link Extractor — ${meta.full}`;
+      document.getElementById("startBtnLabel").textContent = meta.startText;
+
+      try {
+        localStorage.setItem("hoyowish_win_ver", meta.id);
+      } catch (e) {}
+
+      if (announce) {
+        showBalloon(`Switched interface style to ${meta.full}.`);
+      }
+    }
+
+    function cycleWinVersion() {
+      const idx = WIN_VERSIONS.findIndex((v) => v.id === currentWinVer);
+      const next = WIN_VERSIONS[(idx + 1) % WIN_VERSIONS.length];
+      setWinVersion(next.id, true);
+    }
+
+    function minimizeWindow() {
+      document.getElementById("mainWindow").classList.add("minimized");
+      showBalloon("Window minimized to taskbar. Click 'HoYoWish Link Extractor' at the bottom to restore.");
+    }
+
+    function restoreMainWindow() {
+      document.getElementById("mainWindow").classList.remove("minimized");
+    }
+
+    function toggleMaximize() {
+      document.getElementById("mainWindow").classList.toggle("maximized");
+    }
+
+    function toggleMenu(menuId) {
+      const allMenus = ["fileMenu", "winVerMenu", "themeMenu", "helpMenu"];
+      allMenus.forEach((id) => {
+        if (id !== menuId) {
+          document.getElementById(id).classList.add("hidden");
+        }
+      });
+      document.getElementById(menuId).classList.toggle("hidden");
+    }
+
+    function closeMenus() {
+      ["fileMenu", "winVerMenu", "themeMenu", "helpMenu"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+    }
+
+    function toggleReadmeModal(show) {
+      const modal = document.getElementById("readmeModal");
+      if (show) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function showBalloon(text) {
+      const balloon = document.getElementById("xpBalloon");
+      document.getElementById("balloonText").textContent = text;
+      balloon.classList.remove("hidden-balloon");
+      clearTimeout(balloonTimer);
+      balloonTimer = setTimeout(() => {
+        balloon.classList.add("hidden-balloon");
+      }, 4500);
+    }
+
+    function hideBalloon() {
+      document.getElementById("xpBalloon").classList.add("hidden-balloon");
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("trayClock").textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".xp-menubar")) {
+        closeMenus();
+      }
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncDarkBodyClass);
+    }
+
+    try {
+      const savedVer = localStorage.getItem("hoyowish_win_ver");
+      const savedMode = localStorage.getItem("hoyowish_color_mode");
+      setWinVersion(savedVer || "win-98", false);
+      setColorMode(savedMode || "auto");
+    } catch (e) {
+      setWinVersion("win-98", false);
+      setColorMode("auto");
+    }
+
+    updateClock();
+    setInterval(updateClock, 15000);
+  </script>
+</body>
+</html>
+<!--Egg-->
