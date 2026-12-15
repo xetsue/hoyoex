@@ -4,7 +4,7 @@ Local Genshin Wish logcat URL extractor. Using logcat viewer app such as [LogFox
 
 > All data are processed locally and offline in your browser without any server processing. Your data and privacy matters. Hoyoex do not collect anything from you.
 
-This script simply extracts the URL from your pasted log so you can skip the hassle of doing it manually. It does not automatically fetch your Wish History.
+This script simply extracts the URL from your pasted log so you can skip the hassle of doing it manually. It does not automatically fetch your Wish History or the logs directly. The logcat must be extracted manually by you.
 
 # Usage
 While genshin is running
